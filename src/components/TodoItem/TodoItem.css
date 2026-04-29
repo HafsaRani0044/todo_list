@@ -1,0 +1,287 @@
+/* ===================================================
+   TodoItem.css – Individual task card
+   =================================================== */
+
+/* Entry animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes strikeThrough {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base);
+  animation: slideIn 0.35s var(--transition-slow) both;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Priority left-border indicator */
+.todo-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+  transition: background var(--transition-base);
+}
+
+.todo-item[data-priority="high"]::before    { background: var(--clr-red); }
+.todo-item[data-priority="medium"]::before  { background: var(--clr-yellow); }
+.todo-item[data-priority="low"]::before     { background: var(--clr-green); }
+
+.todo-item:hover {
+  border-color: var(--clr-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(139,92,246,0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Completed state */
+.todo-item--completed {
+  opacity: 0.6;
+  background: rgba(16, 185, 129, 0.04);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.todo-item--completed:hover {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* ---- Custom checkbox ---- */
+.todo-item__checkbox-wrap {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.todo-item__checkbox-wrap input[type="checkbox"] {
+  display: none;
+}
+
+.todo-item__check {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--clr-border-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-slow);
+  background: transparent;
+}
+
+.todo-item__checkbox-wrap:hover .todo-item__check {
+  border-color: var(--clr-accent-light);
+  transform: scale(1.1);
+}
+
+.todo-item--completed .todo-item__check {
+  background: var(--clr-green);
+  border-color: var(--clr-green);
+}
+
+.todo-item__check-icon {
+  display: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.todo-item--completed .todo-item__check-icon {
+  display: block;
+  animation: popIn 0.25s var(--transition-slow);
+}
+
+@keyframes popIn {
+  from { transform: scale(0) rotate(-20deg); }
+  to   { transform: scale(1) rotate(0deg); }
+}
+
+/* ---- Text content ---- */
+.todo-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-item__text {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: var(--fw-medium);
+  color: var(--clr-text-primary);
+  word-break: break-word;
+  position: relative;
+  transition: color var(--transition-base);
+}
+
+/* Animated strikethrough on complete */
+.todo-item__text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--clr-text-secondary);
+  border-radius: 2px;
+  width: 0;
+  transition: width 0.3s ease;
+}
+
+.todo-item--completed .todo-item__text {
+  color: var(--clr-text-muted);
+}
+
+.todo-item--completed .todo-item__text::after {
+  width: 100%;
+}
+
+.todo-item__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: 4px;
+}
+
+.todo-item__timestamp {
+  font-size: 0.72rem;
+  color: var(--clr-text-muted);
+}
+
+/* ---- Priority badge ---- */
+.todo-item__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.65rem;
+  font-weight: var(--fw-semi);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.todo-item__badge--high {
+  background: var(--clr-red-glow);
+  color: var(--clr-red);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.todo-item__badge--medium {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--clr-yellow);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.todo-item__badge--low {
+  background: var(--clr-green-glow);
+  color: var(--clr-green);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* ---- Actions ---- */
+.todo-item__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.todo-item:hover .todo-item__actions {
+  opacity: 1;
+}
+
+.todo-item__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.todo-item__btn:hover {
+  transform: scale(1.15);
+}
+
+.todo-item__btn--edit {
+  color: var(--clr-accent-light);
+}
+
+.todo-item__btn--edit:hover {
+  background: var(--clr-accent-glow);
+  border-color: rgba(139,92,246,0.3);
+}
+
+.todo-item__btn--delete {
+  color: var(--clr-red);
+}
+
+.todo-item__btn--delete:hover {
+  background: var(--clr-red-glow);
+  border-color: rgba(239,68,68,0.3);
+}
+
+/* ---- Inline edit mode ---- */
+.todo-item__edit-field {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--clr-accent);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  color: var(--clr-text-primary);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--clr-accent-glow);
+}
+
+.todo-item__btn--save {
+  color: var(--clr-green);
+  opacity: 1 !important;
+}
+
+.todo-item__btn--save:hover {
+  background: var(--clr-green-glow);
+  border-color: rgba(16,185,129,0.3);
+}
+
+.todo-item__btn--cancel {
+  color: var(--clr-text-muted);
+  opacity: 1 !important;
+}
+
+.todo-item__btn--cancel:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: var(--clr-border);
+}

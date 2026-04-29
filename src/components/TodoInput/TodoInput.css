@@ -1,0 +1,106 @@
+/* ===================================================
+   TodoInput.css – Add-task input section
+   =================================================== */
+
+.todo-input {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  backdrop-filter: blur(16px);
+  transition: border-color var(--transition-base);
+}
+
+.todo-input:focus-within {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 4px var(--clr-accent-glow);
+}
+
+.todo-input__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: var(--fw-semi);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.todo-input__row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.todo-input__field {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  color: var(--clr-text-primary);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+
+.todo-input__field::placeholder {
+  color: var(--clr-text-muted);
+}
+
+.todo-input__field:focus {
+  border-color: var(--clr-accent);
+  background: rgba(139, 92, 246, 0.07);
+}
+
+.todo-input__priority {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 12px var(--space-sm);
+  color: var(--clr-text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--transition-base);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.todo-input__priority:focus {
+  border-color: var(--clr-accent);
+}
+
+.todo-input__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--clr-accent), #7c3aed);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: var(--fw-semi);
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.todo-input__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--clr-accent-glow);
+}
+
+.todo-input__btn:active {
+  transform: translateY(0);
+}
+
+.todo-input__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}

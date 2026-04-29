@@ -1,0 +1,143 @@
+/* ===================================================
+   App.css – Root App Layout & Background
+   =================================================== */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2xl) var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient gradient orbs */
+.app::before,
+.app::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(120px);
+  opacity: 0.35;
+}
+
+.app::before {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+  top: -200px;
+  left: -200px;
+  animation: floatOrb1 12s ease-in-out infinite alternate;
+}
+
+.app::after {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #10b981 0%, transparent 70%);
+  bottom: -150px;
+  right: -150px;
+  animation: floatOrb2 15s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(60px, 40px) scale(1.1); }
+}
+
+@keyframes floatOrb2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-50px, -60px) scale(1.15); }
+}
+
+/* App container */
+.app__container {
+  width: 100%;
+  max-width: 680px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Hero Header ---- */
+.app__header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.app__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-light));
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  font-size: 30px;
+  box-shadow: 0 0 40px var(--clr-accent-glow), 0 8px 32px rgba(0,0,0,0.4);
+  animation: pulse-logo 3s ease-in-out infinite;
+}
+
+@keyframes pulse-logo {
+  0%, 100% { box-shadow: 0 0 40px var(--clr-accent-glow), 0 8px 32px rgba(0,0,0,0.4); }
+  50%       { box-shadow: 0 0 70px var(--clr-accent-glow), 0 8px 32px rgba(0,0,0,0.4); }
+}
+
+.app__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: var(--fw-black);
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 30%, var(--clr-accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.app__subtitle {
+  margin-top: var(--space-sm);
+  color: var(--clr-text-secondary);
+  font-size: 1rem;
+  font-weight: var(--fw-normal);
+}
+
+/* ---- Stats bar ---- */
+.app__stats {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-top: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  font-size: 0.8rem;
+  font-weight: var(--fw-medium);
+  color: var(--clr-text-secondary);
+  backdrop-filter: blur(8px);
+}
+
+.stat-chip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stat-chip--total    .stat-chip__dot { background: var(--clr-accent); }
+.stat-chip--active   .stat-chip__dot { background: var(--clr-yellow); }
+.stat-chip--done     .stat-chip__dot { background: var(--clr-green); }
+
+.stat-chip strong {
+  color: var(--clr-text-primary);
+  font-weight: var(--fw-semi);
+}

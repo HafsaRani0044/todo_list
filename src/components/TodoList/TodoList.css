@@ -1,0 +1,160 @@
+/* ===================================================
+   TodoList.css – The list container + filter bar
+   =================================================== */
+
+/* ---- Filter / Sort bar ---- */
+.todo-list__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  align-items: center;
+}
+
+.todo-list__filters {
+  display: flex;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: var(--clr-text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background var(--transition-base), color var(--transition-base);
+  position: relative;
+}
+
+.filter-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-right: 1px solid var(--clr-border);
+}
+
+.filter-btn:last-child::after {
+  display: none;
+}
+
+.filter-btn:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--clr-text-primary);
+}
+
+.filter-btn--active {
+  background: var(--clr-accent);
+  color: #fff;
+  font-weight: var(--fw-semi);
+}
+
+.filter-btn--active:hover {
+  background: #7c3aed;
+}
+
+/* Sort dropdown */
+.todo-list__sort {
+  margin-left: auto;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  color: var(--clr-text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  outline: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  appearance: none;
+  transition: border-color var(--transition-base);
+}
+
+.todo-list__sort:focus {
+  border-color: var(--clr-accent);
+}
+
+/* ---- List wrapper ---- */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* ---- Empty state ---- */
+.todo-list__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-md);
+  border: 1px dashed var(--clr-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: var(--clr-surface);
+  backdrop-filter: blur(8px);
+  gap: var(--space-md);
+}
+
+.todo-list__empty-icon {
+  font-size: 3rem;
+  animation: floatEmpty 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatEmpty {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-10px); }
+}
+
+.todo-list__empty-title {
+  font-size: 1.1rem;
+  font-weight: var(--fw-semi);
+  color: var(--clr-text-secondary);
+}
+
+.todo-list__empty-sub {
+  font-size: 0.85rem;
+  color: var(--clr-text-muted);
+}
+
+/* ---- Bulk actions ---- */
+.todo-list__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--clr-border);
+}
+
+.todo-list__count {
+  font-size: 0.82rem;
+  color: var(--clr-text-muted);
+}
+
+.todo-list__clear-btn {
+  padding: 6px 14px;
+  background: var(--clr-red-glow);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: var(--radius-sm);
+  color: var(--clr-red);
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background var(--transition-base), transform var(--transition-fast);
+}
+
+.todo-list__clear-btn:hover {
+  background: rgba(239,68,68,0.25);
+  transform: translateY(-1px);
+}
