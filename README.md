@@ -1,4 +1,3 @@
-Bilkul, ye rahi ekdam simple aur easy English mein README file:
 
 📝 TodoFlow
 A simple and clean React Todo App to manage your daily tasks efficiently.
